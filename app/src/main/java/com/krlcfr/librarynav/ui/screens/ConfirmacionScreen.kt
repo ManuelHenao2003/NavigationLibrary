@@ -25,9 +25,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.krlcfr.librarynav.R
+import com.krlcfr.librarynav.model.Reserva
+import com.krlcfr.librarynav.ui.data.bookCatalog
+import com.krlcfr.librarynav.ui.data.reservas
 
 @Composable
 fun ConfirmacionScreen(navController: NavController, bookTitle: String?) {
+    val book = bookCatalog.find { it.title == bookTitle }
+
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -58,14 +63,14 @@ fun ConfirmacionScreen(navController: NavController, bookTitle: String?) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Image(
-                        painter = painterResource(id = R.drawable.libro),
+                        painter = painterResource(id = book?.coverRes ?: R.drawable.libro),
                         contentDescription = null,
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(64.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(text = "Libro:", color = Color.Gray)
-                        Text(text = bookTitle ?: "", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text(text = book?.title ?: "", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     }
                 }
                 Spacer(modifier = Modifier.height(8.dp))
@@ -85,7 +90,22 @@ fun ConfirmacionScreen(navController: NavController, bookTitle: String?) {
         }
         Spacer(modifier = Modifier.height(16.dp))
         Button(
-            onClick = { navController.navigate("main") },
+            onClick = {
+                if (book != null) {
+                    reservas.add(
+                        Reserva(
+                            nombreLibro = book.title,
+                            autor = book.author,
+                            fechaReserva = "15/06/2026",
+                            codigoReserva = "RES-${System.currentTimeMillis()}",
+                            estado = "Activa"
+                        )
+                    )
+                }
+                navController.navigate("mis_reservas") {
+                    popUpTo("main") { inclusive = true }
+                }
+            },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFF4CAF50)
@@ -97,7 +117,7 @@ fun ConfirmacionScreen(navController: NavController, bookTitle: String?) {
                 modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text(text = "Volver al Inicio", fontSize = 16.sp)
+            Text(text = "Ir a Mis Reservas", fontSize = 16.sp)
         }
     }
 }

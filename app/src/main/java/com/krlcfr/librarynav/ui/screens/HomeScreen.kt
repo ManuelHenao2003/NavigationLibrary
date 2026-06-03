@@ -71,5 +71,23 @@ fun HomeScreen(navController: NavController){
             Text(text = "Ver Libros", fontSize = 18.sp)
         }
 
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Button(
+            onClick = { navController.navigate("mis_reservas") },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF4CAF50)
+            )
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.etiqueta),
+                contentDescription = null,
+                modifier = Modifier.size(32.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(text = "Mis Reservas", fontSize = 18.sp)
+        }
+
     }
 }
